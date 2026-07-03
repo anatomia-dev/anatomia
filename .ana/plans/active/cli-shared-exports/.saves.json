@@ -4,5 +4,7 @@
   "scope": {
     "saved_at": "2026-07-03T08:27:53.648Z",
     "hash": "sha256:ecf56b0424004eb26be6a92000f938bf06d76439efa7097f840f92924fc1265d"
-  }
+  },
+  "plan_started_at": "2026-07-03T21:15:15.778Z",
+  "plan_agent": "ana-plan"
 }
