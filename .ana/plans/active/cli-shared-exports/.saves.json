@@ -6,5 +6,17 @@
     "hash": "sha256:ecf56b0424004eb26be6a92000f938bf06d76439efa7097f840f92924fc1265d"
   },
   "plan_started_at": "2026-07-03T21:15:15.778Z",
-  "plan_agent": "ana-plan"
+  "plan_agent": "ana-plan",
+  "contract": {
+    "saved_at": "2026-07-04T01:44:04.970Z",
+    "hash": "sha256:5b3de27d69e0d9877474cae2246ff743021c848623da3c8985da24257ce8e5a5"
+  },
+  "plan": {
+    "saved_at": "2026-07-04T01:44:04.971Z",
+    "hash": "sha256:c8f44bb1056c825f7d05dbaf1444628c5e743e486a490edc55301b1bbeb505dc"
+  },
+  "spec": {
+    "saved_at": "2026-07-04T01:44:04.971Z",
+    "hash": "sha256:f0f889949f57566b871d1f151c53a662d45311d4c71ee7ca2c61ae46db7cb6f6"
+  }
 }

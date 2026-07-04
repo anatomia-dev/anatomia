@@ -1,0 +1,200 @@
+version: "1.1"
+sealed_by: "AnaPlan"
+feature: "CLI shared exports — pure, fs-free published entry surface"
+
+assertions:
+  # ── AC1: typed exports map, root entry unchanged ──────────────────
+  - id: A001
+    ac: AC1
+    says: "The package publishes a map of what can be imported from it"
+    block: "package.json declares an exports map"
+    target: "packageJson.exports"
+    matcher: "exists"
+
+  - id: A002
+    ac: AC1
+    says: "The main entry point still points at the same program, so the ana command runs exactly as before"
+    block: "root export resolves to the existing entry"
+    target: "packageJson.exports['.'].import"
+    matcher: "equals"
+    value: "./dist/index.js"
+
+  - id: A003
+    ac: AC1
+    says: "The ana command binary is untouched by the change"
+    block: "bin entry unchanged"
+    target: "packageJson.bin.ana"
+    matcher: "equals"
+    value: "./dist/index.js"
+
+  # ── AC2: req-schema entry importable + fs-free ────────────────────
+  - id: A004
+    ac: AC2
+    says: "An outside app can import the requirement validator from the package"
+    block: "req-schema barrel exports validateReqContent"
+    target: "reqSchema.validateReqContent"
+    matcher: "exists"
+
+  - id: A005
+    ac: AC2
+    says: "The validator still rejects a requirement with an unknown field, with the same message"
+    block: "validateReqContent flags unknown frontmatter fields"
+    target: "reqSchema.validateReqContent(unknownFieldContent, stem)"
+    matcher: "contains"
+    value: "Unknown frontmatter field"
+
+  - id: A006
+    ac: AC2
+    says: "The validator still rejects a requirement missing its frontmatter block"
+    block: "validateReqContent flags missing frontmatter"
+    target: "reqSchema.validateReqContent(noFrontmatterContent, stem)"
+    matcher: "contains"
+    value: "Missing frontmatter"
+
+  - id: A007
+    ac: AC2
+    says: "The shared priority vocabulary is importable and still lists the real values"
+    block: "req-schema exports PRIORITY_VALUES"
+    target: "reqSchema.PRIORITY_VALUES"
+    matcher: "contains"
+    value: "critical"
+
+  - id: A008
+    ac: AC2
+    says: "Importing the validator never drags Node's file system into a serverless build"
+    block: "req-schema entry is transitively fs-free"
+    target: "reqSchema.transitiveValueImports"
+    matcher: "not_contains"
+    value: "node:fs"
+
+  # ── AC3: proof-core entry importable + fs-free, fs fns excluded ────
+  - id: A009
+    ac: AC3
+    says: "An outside app can import the proof-health report deriver from the package"
+    block: "proof-core barrel exports computeHealthReport"
+    target: "proofCore.computeHealthReport"
+    matcher: "exists"
+
+  - id: A010
+    ac: AC3
+    says: "The cross-run change detector (which flags a newly-hot module) is importable"
+    block: "proof-core barrel exports detectHealthChange"
+    target: "proofCore.detectHealthChange"
+    matcher: "exists"
+
+  - id: A011
+    ac: AC3
+    says: "The health report deriver handles an empty history correctly"
+    block: "computeHealthReport on empty chain reports zero runs"
+    target: "proofCore.computeHealthReport({ entries: [] }).runs"
+    matcher: "equals"
+    value: 0
+
+  - id: A012
+    ac: AC3
+    says: "The health report always carries a trajectory signal"
+    block: "computeHealthReport result includes trajectory"
+    target: "proofCore.computeHealthReport({ entries: [] }).trajectory"
+    matcher: "exists"
+
+  - id: A013
+    ac: AC3
+    says: "The file-system-bound path resolver is deliberately kept out of the pure entry"
+    block: "proof-core does not export resolveFindingPaths"
+    target: "proofCoreExportNames"
+    matcher: "not_contains"
+    value: "resolveFindingPaths"
+
+  - id: A014
+    ac: AC3
+    says: "Importing the proof derivers never drags Node's file system into a serverless build"
+    block: "proof-core entry is transitively fs-free"
+    target: "proofCore.transitiveValueImports"
+    matcher: "not_contains"
+    value: "node:fs"
+
+  # ── AC4: type declarations emitted + condition ordering ───────────
+  - id: A015
+    ac: AC4
+    says: "Each published entry ships TypeScript type declarations for consumers"
+    block: "tsup config enables .d.ts emission"
+    target: "tsupConfig.dts"
+    matcher: "truthy"
+
+  - id: A016
+    ac: AC4
+    says: "The requirement entry advertises its types so consumer typechecking resolves"
+    block: "req-schema subpath declares a .d.ts types condition"
+    target: "packageJson.exports['./req-schema'].types"
+    matcher: "contains"
+    value: ".d.ts"
+
+  - id: A017
+    ac: AC4
+    says: "The proof entry advertises its types so consumer typechecking resolves"
+    block: "proof-core subpath declares a .d.ts types condition"
+    target: "packageJson.exports['./proof-core'].types"
+    matcher: "contains"
+    value: ".d.ts"
+
+  # ── AC5: surface lock ─────────────────────────────────────────────
+  - id: A018
+    ac: AC5
+    says: "The requirement entry exposes exactly its intended set of names, so the surface can't silently grow or shrink"
+    block: "req-schema exports the locked name set"
+    target: "reqSchemaExportNames.length"
+    matcher: "equals"
+    value: 6
+
+  - id: A019
+    ac: AC5
+    says: "The proof entry exposes exactly its four intended functions"
+    block: "proof-core exports the locked function set"
+    target: "proofCoreExportNames.length"
+    matcher: "equals"
+    value: 4
+
+  # ── AC6: pure refactor — identical verdicts + provable blast radius ─
+  - id: A020
+    ac: AC6
+    says: "The requirement validator behind the ana command still gives the same verdict after the move"
+    block: "validateReqFormat (fs wrapper) still flags unknown fields identically"
+    target: "artifactValidators.validateReqFormat(unknownFieldFile)"
+    matcher: "contains"
+    value: "Unknown frontmatter field"
+
+  - id: A021
+    ac: AC6
+    says: "No stray code still reaches into the old locations of the moved functions"
+    block: "no direct importers of moved symbols remain outside the hub / fs wrapper"
+    target: "directImportersOutsideHubsAndHomes.count"
+    matcher: "equals"
+    value: 0
+
+coverage_waivers: []
+
+file_changes:
+  - path: "packages/cli/src/utils/req-validate.ts"
+    action: create
+  - path: "packages/cli/src/utils/proof-health-fs.ts"
+    action: create
+  - path: "packages/cli/src/shared/req-schema.ts"
+    action: create
+  - path: "packages/cli/src/shared/proof-core.ts"
+    action: create
+  - path: "packages/cli/src/utils/proof-health.ts"
+    action: modify
+  - path: "packages/cli/src/utils/proofSummary.ts"
+    action: modify
+  - path: "packages/cli/src/commands/artifact-validators.ts"
+    action: modify
+  - path: "packages/cli/src/commands/req-state.ts"
+    action: modify
+  - path: "packages/cli/package.json"
+    action: modify
+  - path: "packages/cli/tsup.config.ts"
+    action: modify
+  - path: "packages/cli/tests/utils/proof-health.test.ts"
+    action: modify
+  - path: "packages/cli/tests/shared/pure-entries.test.ts"
+    action: create
