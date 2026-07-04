@@ -10,7 +10,7 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { runGit } from '../utils/git-operations.js';
 import { discoverSlugs, readFileOnBranch } from './work-state.js';
-import { validateReqContent } from './artifact-validators.js';
+import { validateReqContent } from '../utils/req-validate.js';
 import {
   parseRequirement,
   serializeRequirement,

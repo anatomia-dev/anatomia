@@ -9,7 +9,6 @@ vi.mock('glob', async (importOriginal) => {
 });
 import * as glob from 'glob';
 import {
-  resolveFindingPaths,
   findFindingById,
   computeChainHealth,
   computeHealthReport,
@@ -21,6 +20,7 @@ import {
   TRAJECTORY_WINDOW,
   MIN_ENTRIES_FOR_TREND,
 } from '../../src/utils/proof-health.js';
+import { resolveFindingPaths } from '../../src/utils/proof-health-fs.js';
 
 describe('resolveFindingPaths', () => {
   let tempDir: string;
