@@ -2,10 +2,11 @@
 req: REQ-changelog-discipline
 title: Behavior changes merge without changelog entries — enforce at PR time
 priority: medium
-status: open
+status: claimed
 created: 2026-07-02
 source: 1.3.0 release retro + same-day recurrence (requirements-contract, 2026-07-02)
 appetite: a day
+claimed_by: changelog-pr-gate
 ---
 
 ## Problem
