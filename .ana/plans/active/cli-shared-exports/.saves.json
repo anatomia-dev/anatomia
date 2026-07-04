@@ -93,5 +93,20 @@
       "deleted": 1
     }
   },
-  "commit_hygiene": []
+  "commit_hygiene": [],
+  "verify_started_at": "2026-07-04T02:29:50.349Z",
+  "verify_agent": "ana-verify",
+  "pre-check": {
+    "seal": "INTACT",
+    "seal_hash": "sha256:5b3de27d69e0d9877474cae2246ff743021c848623da3c8985da24257ce8e5a5",
+    "run_at": "2026-07-04T02:37:14.059Z"
+  },
+  "verify-report": {
+    "saved_at": "2026-07-04T02:37:14.081Z",
+    "hash": "sha256:c0801441325d7e7a3408231a72bb6ce8210fddb4a655f2132e1d39006a011935"
+  },
+  "verify-data": {
+    "saved_at": "2026-07-04T02:37:14.081Z",
+    "hash": "sha256:2a97c68470f034e101e076ea50628674fcae742f2e1a94a4c59d2d59890ac842"
+  }
 }

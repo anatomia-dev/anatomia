@@ -1,0 +1,21 @@
+schema: 1
+findings:
+  - category: test
+    summary: "proof-core fs-free guard is inert — it walks nothing past the barrel, so the central serverless-safety invariant is unprotected for that entry"
+    file: "packages/cli/tests/shared/pure-entries.test.ts"
+    line: 66
+    severity: risk
+    suggested_action: scope
+    related_assertions: ["A014"]
+  - category: upstream
+    summary: "Contract A016/A017 matcher (contains .d.ts) is weaker than AC4's real invariant (types must precede import); the test enforces ordering but the sealed contract does not"
+    severity: observation
+    suggested_action: monitor
+    related_assertions: ["A016", "A017"]
+  - category: code
+    summary: "Root '.' exports types condition points at dist/index.d.ts, which builds as a shebang-only 20-byte stub with no type exports — the root types condition is cosmetic/misleading for a consumer"
+    file: "packages/cli/package.json"
+    line: 11
+    severity: observation
+    suggested_action: acknowledge
+    related_assertions: ["A002"]
