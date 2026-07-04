@@ -6,6 +6,20 @@
     "ana": "./dist/index.js"
   },
   "main": "./dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./req-schema": {
+      "types": "./dist/shared/req-schema.d.ts",
+      "import": "./dist/shared/req-schema.js"
+    },
+    "./proof-core": {
+      "types": "./dist/shared/proof-core.d.ts",
+      "import": "./dist/shared/proof-core.js"
+    }
+  },
   "type": "module",
   "license": "MIT",
   "keywords": [
