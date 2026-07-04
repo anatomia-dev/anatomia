@@ -18,5 +18,80 @@
   "spec": {
     "saved_at": "2026-07-04T01:44:04.971Z",
     "hash": "sha256:f0f889949f57566b871d1f151c53a662d45311d4c71ee7ca2c61ae46db7cb6f6"
-  }
+  },
+  "build_started_at": "2026-07-04T02:03:32.098Z",
+  "build_agent": "ana-build",
+  "build-report": {
+    "saved_at": "2026-07-04T02:15:21.728Z",
+    "hash": "sha256:92c3f6af34cf27c59e8b7e232ce38eede45679c4afbec4101015b2255691efc8"
+  },
+  "build-data": {
+    "saved_at": "2026-07-04T02:15:21.729Z",
+    "hash": "sha256:f55c30a24d12ee23b87e7b83283d318bfff958d010b65473a96b96349bed0423"
+  },
+  "modules_touched": [
+    "packages/cli/package.json",
+    "packages/cli/src/commands/artifact-validators.ts",
+    "packages/cli/src/commands/req-state.ts",
+    "packages/cli/src/shared/proof-core.ts",
+    "packages/cli/src/shared/req-schema.ts",
+    "packages/cli/src/utils/proof-health-fs.ts",
+    "packages/cli/src/utils/proof-health.ts",
+    "packages/cli/src/utils/proofSummary.ts",
+    "packages/cli/src/utils/req-validate.ts",
+    "packages/cli/tests/shared/pure-entries.test.ts",
+    "packages/cli/tests/utils/proof-health.test.ts",
+    "packages/cli/tsup.config.ts"
+  ],
+  "module_churn": {
+    "packages/cli/package.json": {
+      "added": 14,
+      "deleted": 0
+    },
+    "packages/cli/src/commands/artifact-validators.ts": {
+      "added": 4,
+      "deleted": 167
+    },
+    "packages/cli/src/commands/req-state.ts": {
+      "added": 1,
+      "deleted": 1
+    },
+    "packages/cli/src/shared/proof-core.ts": {
+      "added": 32,
+      "deleted": 0
+    },
+    "packages/cli/src/shared/req-schema.ts": {
+      "added": 19,
+      "deleted": 0
+    },
+    "packages/cli/src/utils/proof-health-fs.ts": {
+      "added": 61,
+      "deleted": 0
+    },
+    "packages/cli/src/utils/proof-health.ts": {
+      "added": 0,
+      "deleted": 52
+    },
+    "packages/cli/src/utils/proofSummary.ts": {
+      "added": 4,
+      "deleted": 1
+    },
+    "packages/cli/src/utils/req-validate.ts": {
+      "added": 181,
+      "deleted": 0
+    },
+    "packages/cli/tests/shared/pure-entries.test.ts": {
+      "added": 304,
+      "deleted": 0
+    },
+    "packages/cli/tests/utils/proof-health.test.ts": {
+      "added": 1,
+      "deleted": 1
+    },
+    "packages/cli/tsup.config.ts": {
+      "added": 2,
+      "deleted": 1
+    }
+  },
+  "commit_hygiene": []
 }

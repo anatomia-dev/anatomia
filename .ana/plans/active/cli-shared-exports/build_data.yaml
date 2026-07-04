@@ -1,0 +1,33 @@
+schema: 1
+concerns:
+  - summary: >-
+      The published fs-free guard (tests/shared/pure-entries.test.ts) is a static
+      regex import-graph crawler, not a real bundler resolution. It follows
+      `... from '<spec>'` statements and skips statement-level `import type` /
+      `export type`, but does NOT model side-effect imports (`import 'x'`),
+      dynamic `import()`, or mixed inline `import { type X, y }` specifiers. The
+      current barrels use none of these and the guard is proven to fail on an
+      injected `node:fs` leak, so it is sound for today's surface — but a future
+      barrel using one of those forms could leak past it.
+    file: "packages/cli/tests/shared/pure-entries.test.ts"
+    severity: observation
+    suggested_action: monitor
+  - summary: >-
+      The root `.` export's types condition points at dist/index.d.ts, which
+      tsup emits as a ~20-byte near-empty declaration (src/index.ts is the CLI
+      runtime entrypoint with no public type exports). AC1/A002 only require the
+      root to resolve to ./dist/index.js with byte-identical `ana` behavior,
+      which holds — but a consumer importing types from the bare package root
+      gets nothing meaningful. Expected for a CLI root; recorded for awareness.
+    file: "packages/cli/package.json"
+    severity: observation
+    suggested_action: acknowledge
+  - summary: >-
+      Per spec Constraints, package version was deliberately NOT bumped in this
+      work item. Publishing a new entry surface makes the eventual release a
+      MINOR bump (1.4.0 from 1.3.0), not a patch — whoever cuts the release must
+      set that. `files: ["dist"]` already publishes the new dist/shared entries;
+      no files change needed.
+    file: "packages/cli/package.json"
+    severity: observation
+    suggested_action: monitor

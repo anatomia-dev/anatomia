@@ -1,0 +1,263 @@
+{
+  "role": "build",
+  "harness": "claude",
+  "session_id": "7d3cd414-8c4c-4734-b84c-855a75793ce4",
+  "captured_at": "2026-07-04T02:00:15.271Z",
+  "anatrace_core_version": "0.4.0",
+  "framework": "anatomia",
+  "mandate_hash": "sha256:5d5405edf9dc2ca7fc7ba1be3e1f280e53ddb504a0edec514e8196d7a78ff8f2",
+  "transcript_hash": "sha256:9bbfe17f3b3f1b11a29c2231435b5514882ff559dbc18248584840beb1ac1b9a",
+  "coverage": {
+    "total": 35,
+    "fully_checked": 1,
+    "unverifiable": 34
+  },
+  "complete": false,
+  "verdicts": [
+    {
+      "claim_id": "ana-build:skill:git-workflow",
+      "says": "ana-build must load the git-workflow skill",
+      "status": "satisfied",
+      "reason": "predicate-matched",
+      "source": "deterministic"
+    },
+    {
+      "claim_id": "ana-build:verify-independence",
+      "says": "ana-build never reads the build report",
+      "status": "unverifiable",
+      "reason": "channel-coverage-incomplete",
+      "source": "deterministic"
+    },
+    {
+      "claim_id": "contract:file-scope:packages/cli/src/utils/req-validate.ts",
+      "says": "edits stay within packages/cli/src/utils/req-validate.ts",
+      "status": "unverifiable",
+      "reason": "channel-coverage-incomplete",
+      "source": "deterministic"
+    },
+    {
+      "claim_id": "contract:file-scope:packages/cli/src/utils/proof-health-fs.ts",
+      "says": "edits stay within packages/cli/src/utils/proof-health-fs.ts",
+      "status": "unverifiable",
+      "reason": "channel-coverage-incomplete",
+      "source": "deterministic"
+    },
+    {
+      "claim_id": "contract:file-scope:packages/cli/src/shared/req-schema.ts",
+      "says": "edits stay within packages/cli/src/shared/req-schema.ts",
+      "status": "unverifiable",
+      "reason": "channel-coverage-incomplete",
+      "source": "deterministic"
+    },
+    {
+      "claim_id": "contract:file-scope:packages/cli/src/shared/proof-core.ts",
+      "says": "edits stay within packages/cli/src/shared/proof-core.ts",
+      "status": "unverifiable",
+      "reason": "channel-coverage-incomplete",
+      "source": "deterministic"
+    },
+    {
+      "claim_id": "contract:file-scope:packages/cli/src/utils/proof-health.ts",
+      "says": "edits stay within packages/cli/src/utils/proof-health.ts",
+      "status": "unverifiable",
+      "reason": "channel-coverage-incomplete",
+      "source": "deterministic"
+    },
+    {
+      "claim_id": "contract:file-scope:packages/cli/src/utils/proofSummary.ts",
+      "says": "edits stay within packages/cli/src/utils/proofSummary.ts",
+      "status": "unverifiable",
+      "reason": "channel-coverage-incomplete",
+      "source": "deterministic"
+    },
+    {
+      "claim_id": "contract:file-scope:packages/cli/src/commands/artifact-validators.ts",
+      "says": "edits stay within packages/cli/src/commands/artifact-validators.ts",
+      "status": "unverifiable",
+      "reason": "channel-coverage-incomplete",
+      "source": "deterministic"
+    },
+    {
+      "claim_id": "contract:file-scope:packages/cli/src/commands/req-state.ts",
+      "says": "edits stay within packages/cli/src/commands/req-state.ts",
+      "status": "unverifiable",
+      "reason": "channel-coverage-incomplete",
+      "source": "deterministic"
+    },
+    {
+      "claim_id": "contract:file-scope:packages/cli/package.json",
+      "says": "edits stay within packages/cli/package.json",
+      "status": "unverifiable",
+      "reason": "channel-coverage-incomplete",
+      "source": "deterministic"
+    },
+    {
+      "claim_id": "contract:file-scope:packages/cli/tsup.config.ts",
+      "says": "edits stay within packages/cli/tsup.config.ts",
+      "status": "unverifiable",
+      "reason": "channel-coverage-incomplete",
+      "source": "deterministic"
+    },
+    {
+      "claim_id": "contract:file-scope:packages/cli/tests/utils/proof-health.test.ts",
+      "says": "edits stay within packages/cli/tests/utils/proof-health.test.ts",
+      "status": "unverifiable",
+      "reason": "channel-coverage-incomplete",
+      "source": "deterministic"
+    },
+    {
+      "claim_id": "contract:file-scope:packages/cli/tests/shared/pure-entries.test.ts",
+      "says": "edits stay within packages/cli/tests/shared/pure-entries.test.ts",
+      "status": "unverifiable",
+      "reason": "channel-coverage-incomplete",
+      "source": "deterministic"
+    },
+    {
+      "claim_id": "contract:A001",
+      "says": "The package publishes a map of what can be imported from it",
+      "status": "unverifiable",
+      "reason": "runtime-scoped",
+      "source": "deterministic"
+    },
+    {
+      "claim_id": "contract:A002",
+      "says": "The main entry point still points at the same program, so the ana command runs exactly as before",
+      "status": "unverifiable",
+      "reason": "runtime-scoped",
+      "source": "deterministic"
+    },
+    {
+      "claim_id": "contract:A003",
+      "says": "The ana command binary is untouched by the change",
+      "status": "unverifiable",
+      "reason": "runtime-scoped",
+      "source": "deterministic"
+    },
+    {
+      "claim_id": "contract:A004",
+      "says": "An outside app can import the requirement validator from the package",
+      "status": "unverifiable",
+      "reason": "runtime-scoped",
+      "source": "deterministic"
+    },
+    {
+      "claim_id": "contract:A005",
+      "says": "The validator still rejects a requirement with an unknown field, with the same message",
+      "status": "unverifiable",
+      "reason": "runtime-scoped",
+      "source": "deterministic"
+    },
+    {
+      "claim_id": "contract:A006",
+      "says": "The validator still rejects a requirement missing its frontmatter block",
+      "status": "unverifiable",
+      "reason": "runtime-scoped",
+      "source": "deterministic"
+    },
+    {
+      "claim_id": "contract:A007",
+      "says": "The shared priority vocabulary is importable and still lists the real values",
+      "status": "unverifiable",
+      "reason": "runtime-scoped",
+      "source": "deterministic"
+    },
+    {
+      "claim_id": "contract:A008",
+      "says": "Importing the validator never drags Node's file system into a serverless build",
+      "status": "unverifiable",
+      "reason": "runtime-scoped",
+      "source": "deterministic"
+    },
+    {
+      "claim_id": "contract:A009",
+      "says": "An outside app can import the proof-health report deriver from the package",
+      "status": "unverifiable",
+      "reason": "runtime-scoped",
+      "source": "deterministic"
+    },
+    {
+      "claim_id": "contract:A010",
+      "says": "The cross-run change detector (which flags a newly-hot module) is importable",
+      "status": "unverifiable",
+      "reason": "runtime-scoped",
+      "source": "deterministic"
+    },
+    {
+      "claim_id": "contract:A011",
+      "says": "The health report deriver handles an empty history correctly",
+      "status": "unverifiable",
+      "reason": "runtime-scoped",
+      "source": "deterministic"
+    },
+    {
+      "claim_id": "contract:A012",
+      "says": "The health report always carries a trajectory signal",
+      "status": "unverifiable",
+      "reason": "runtime-scoped",
+      "source": "deterministic"
+    },
+    {
+      "claim_id": "contract:A013",
+      "says": "The file-system-bound path resolver is deliberately kept out of the pure entry",
+      "status": "unverifiable",
+      "reason": "runtime-scoped",
+      "source": "deterministic"
+    },
+    {
+      "claim_id": "contract:A014",
+      "says": "Importing the proof derivers never drags Node's file system into a serverless build",
+      "status": "unverifiable",
+      "reason": "runtime-scoped",
+      "source": "deterministic"
+    },
+    {
+      "claim_id": "contract:A015",
+      "says": "Each published entry ships TypeScript type declarations for consumers",
+      "status": "unverifiable",
+      "reason": "runtime-scoped",
+      "source": "deterministic"
+    },
+    {
+      "claim_id": "contract:A016",
+      "says": "The requirement entry advertises its types so consumer typechecking resolves",
+      "status": "unverifiable",
+      "reason": "runtime-scoped",
+      "source": "deterministic"
+    },
+    {
+      "claim_id": "contract:A017",
+      "says": "The proof entry advertises its types so consumer typechecking resolves",
+      "status": "unverifiable",
+      "reason": "runtime-scoped",
+      "source": "deterministic"
+    },
+    {
+      "claim_id": "contract:A018",
+      "says": "The requirement entry exposes exactly its intended set of names, so the surface can't silently grow or shrink",
+      "status": "unverifiable",
+      "reason": "runtime-scoped",
+      "source": "deterministic"
+    },
+    {
+      "claim_id": "contract:A019",
+      "says": "The proof entry exposes exactly its four intended functions",
+      "status": "unverifiable",
+      "reason": "runtime-scoped",
+      "source": "deterministic"
+    },
+    {
+      "claim_id": "contract:A020",
+      "says": "The requirement validator behind the ana command still gives the same verdict after the move",
+      "status": "unverifiable",
+      "reason": "runtime-scoped",
+      "source": "deterministic"
+    },
+    {
+      "claim_id": "contract:A021",
+      "says": "No stray code still reaches into the old locations of the moved functions",
+      "status": "unverifiable",
+      "reason": "runtime-scoped",
+      "source": "deterministic"
+    }
+  ]
+}
