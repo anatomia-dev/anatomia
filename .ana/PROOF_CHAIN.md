@@ -1,13 +1,13 @@
 # Proof Chain Dashboard
 
-212 runs · 314 active · 5 promoted · 927 closed
+213 runs · 316 active · 5 promoted · 928 closed
 
 ## By Surface
 
 | Surface | Runs | Active | Latest |
 |---------|------|--------|--------|
 | Unscoped | 38 | 48 | 2026-06-09 |
-| cli | 148 | 234 | 2026-07-02 |
+| cli | 149 | 236 | 2026-07-04 |
 | website | 26 | 32 | 2026-07-01 |
 
 ## Hot Modules
@@ -24,11 +24,15 @@
 
 *No promoted rules yet.*
 
-## Active Findings (30 shown of 314 total)
+## Active Findings (30 shown of 316 total)
 
 ### .claude/agents/ana.md
 
 - **code:** Root-level .claude/agents/ana.md and .codex/agents/ana.md were modified beyond the contract's file_changes list (which names only packages/cli/templates/...) — additive, byte-identical to the template edits, and correct dogfooding, but outside declared scope — *The requirements contract — validated upstream intake for the pipeline*
+
+### packages/cli/package.json
+
+- **code:** Root '.' exports types condition points at dist/index.d.ts, which builds as a shebang-only 20-byte stub with no type exports — the root types condition is cosmetic/misleading for a consumer — *CLI shared exports — pure, fs-free published entry surface*
 
 ### packages/cli/src/commands/init/index.ts
 
@@ -70,7 +74,6 @@
 ### packages/cli/src/utils/proofSummary.ts
 
 - **code:** proofSummary.ts (+32) and proof.ts (+113) continue growth past the comfort threshold flagged by prior findings (decompose-proof-summary-C1, audit-matrix-orientation-C7); additive and well-contained here but the trajectory persists — *Proof-Context Intelligence — why this file exists and what moves with it*
-- **code:** Carried forward from verify_report_3 (unchanged — re-build touched only proof-history/index.ts). Import-layer dedup (isProofPartner) uses fileMatches, whose tier-3 basename rule returns true when a proof partner is stored as a bare basename (legacy data). A legacy bare-basename proof partner would suppress ALL same-basename files from the import layer regardless of directory. Low likelihood (requires legacy bare-basename modules_touched); silently drops real import edges if it occurs. — *Proof-Context Intelligence — why this file exists and what moves with it*
 
 ### packages/cli/tests/benchmark/aggregate.test.ts
 
@@ -106,9 +109,9 @@
 
 - **test:** The `req list --json` emission path (runReqList) is never directly tested — A017/A018 are verified against buildRequirementList data, not the JSON mapping that reshapes malformed rows to {req, malformed, error} — *The requirements contract — validated upstream intake for the pipeline*
 
-### packages/cli/tests/engine/analyzers/proof-history.test.ts
+### packages/cli/tests/shared/pure-entries.test.ts
 
-- **test:** Path-form-mismatch test gap from verify_report_3 is FIXED. proof-history.test.ts:200 (@ana A014) exercises a package-relative query (src/commands/work.ts) against a repo-relative stored partner (packages/cli/tests/commands/work.test.ts) and asserts suppressedTestPartner === true, the test mirror absent, and the real partner present — the exact red-before/green-after case the prior fix brief specified. Suite went 4068 -> 4069 passing, 0 failed. — *Proof-Context Intelligence — why this file exists and what moves with it*
+- **test:** proof-core fs-free guard is inert — it walks nothing past the barrel, so the central serverless-safety invariant is unprotected for that entry — *CLI shared exports — pure, fs-free published entry surface*
 
 ### website/components/docs/proof/ProvenanceTable.tsx
 
