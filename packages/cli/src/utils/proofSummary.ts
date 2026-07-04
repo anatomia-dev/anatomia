@@ -26,7 +26,10 @@ export { parseBuildOpenIssues, extractFileRefs, extractScopeSummary, extractScop
 export type { ProofAssertion, ProofDeviation } from './proof-parsers.js';
 
 // Re-export from proof-health for backward compatibility
-export { computeHealthReport, computeFirstPassRate, computeChainHealth, detectHealthChange, computeStaleness, computeResolutionClaims, resolveFindingPaths, findFindingById } from './proof-health.js';
+export { computeHealthReport, computeFirstPassRate, computeChainHealth, detectHealthChange, computeStaleness, computeResolutionClaims, findFindingById } from './proof-health.js';
+// resolveFindingPaths moved to the fs-edge module; re-exported here so hub
+// consumers (doctor/work/proof/work-proof) see no change.
+export { resolveFindingPaths } from './proof-health-fs.js';
 export type { ChainHealth, ResolutionClaim, ResolutionClaimsResult } from './proof-health.js';
 export { MIN_FINDINGS_HOT, MIN_ENTRIES_HOT, TRAJECTORY_WINDOW, MIN_ENTRIES_FOR_TREND } from './proof-health.js';
 
