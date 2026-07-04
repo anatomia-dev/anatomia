@@ -1,4 +1,8 @@
 {
   "work_started_at": "2026-07-02T07:03:17.863Z",
-  "work_agent": "ana"
+  "work_agent": "ana",
+  "scope": {
+    "saved_at": "2026-07-04T04:37:18.973Z",
+    "hash": "sha256:f0b45a857381a3d006b399695d9d7139078e8575793131568c5f0a97d6969767"
+  }
 }

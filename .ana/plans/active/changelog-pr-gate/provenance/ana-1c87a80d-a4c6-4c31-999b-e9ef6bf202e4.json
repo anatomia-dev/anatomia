@@ -1,0 +1,28 @@
+{
+  "role": "ana",
+  "harness": "claude",
+  "model": "claude-opus-4-8",
+  "agent_def_hash": "sha256:33c9d49dd6ff7ecf875d573749f9baf2dc9bd8ca229e71df52948ec49770a2b6",
+  "cli_version": "1.3.0",
+  "session_id": "1c87a80d-a4c6-4c31-999b-e9ef6bf202e4",
+  "captured_at": "2026-07-02T07:03:10.190Z",
+  "transcript_hash": "sha256:4207546ef0f1f2af1d7c76230117dc14a499dc628156fbe94f3c5a384c21d428",
+  "derived": {
+    "tokens": {
+      "input": 7464,
+      "output": 20041,
+      "cache_create": 142026,
+      "cache_read": 946882
+    },
+    "price_table_version": "2026-06-14",
+    "derive_version": "3",
+    "duration_ms": 164044482,
+    "turns": 42,
+    "tool_calls": 23,
+    "commands_run": 12,
+    "tests_executed": 0,
+    "failures_encountered": 0,
+    "files_touched": 1,
+    "model": "claude-opus-4-8"
+  }
+}
