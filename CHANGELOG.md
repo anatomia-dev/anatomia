@@ -7,6 +7,24 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-07-31
+
+This release makes work intake a **validated artifact instead of a conversation**, and opens the CLI's pure domain logic as a published entry surface so a second consumer can share one implementation instead of forking it.
+
+### Added
+
+- **The requirements contract — validated intake upstream of the pipeline.** A requirement file (`.ana/requirements/REQ-<id>.md`) captures upstream intent — the problem, the evidence, what done looks like, priority — *before* any work item exists. A new `ana req` command group (`new`, `list`, `validate`) creates and checks them; `ana work status` surfaces what's open; `ana work start <slug> --req <id>` claims one; `ana work complete` archives it with `resolution: completed`. Think picks a requirement up and skips re-interviewing the user about what and why, redirecting that energy into scrutiny — the disease-challenge, code-verification, and blast-radius work still run in full. The pipeline itself does not change: no new stage, no new automation, one template learning one new thing.
+- **The requirement format is a contract, and it is deliberately hand-writable.** YAML frontmatter (`req`, `title`, `priority`, `status`, `created`, `source`, optional `appetite`/`claimed_by`/`resolution`) over a Disease-first body (`## Problem`, `## Evidence`, `## Done Looks Like` required). Section aliases grandfather existing hand-written files, so a corpus of REQs written before the format existed validates with only a frontmatter paste. `priority: unset` is a first-class value — a producer's guess acquires false authority the moment a list sorts by it, so the honest default is to decline to guess. `appetite` declares a *worth ceiling*, which is what makes "this costs more than it's worth" a verdict Think can actually reach.
+- **Strict where machines read, tolerant where humans browse.** `ana req validate` is a hard gate — exact enums, required sections non-empty, `resolution` required if and only if archived. `ana req list` and the `work status` line never crash on a malformed file; they mark it and move on.
+- **Requirements survive `ana init`.** `.ana/requirements/` is added to the init preservation allowlist and is never gitignored, so re-running init on an existing project cannot delete upstream intent.
+- **A published, fs-free entry surface for pure domain logic.** The package now ships a typed `exports` map: `anatomia-cli/req-schema` exports `validateReqContent` plus its vocabulary (`KNOWN_REQ_KEYS`, `PRIORITY_VALUES`, `STATUS_VALUES`, `RESOLUTION_VALUES`, `canonicalizeEnumValue`), and `anatomia-cli/proof-core` exports the chain-derived health computations (`computeHealthReport`, `computeChainHealth`, `computeFirstPassRate`, `detectHealthChange`). Both entries are fs-free — no transitive `fs`, `path`, tree-sitter, or commander — so they are safe to import in a serverless build. A second consumer validating a requirement file now cannot diverge from `ana req validate`, because it *is* `ana req validate`.
+- **The export surface is locked by a test.** A guard fails if a pure entry begins transitively importing a Node builtin, and asserts the exported function set and representative verdicts, so the surface cannot silently drift or regain an `fs` dependency.
+
+### Changed
+
+- **`proof-health` split along the pure/fs boundary.** The chain-derived computations stay pure; the filesystem edge moved to a separate `proof-health-fs.ts`. Internal refactor — no CLI behavior changes.
+- **The package now declares `exports`.** The `ana` binary, `main`, and every command are unchanged, but deep imports into `dist/` internals (never a documented surface) no longer resolve. Import from the published entry points instead.
+
 ## [1.3.0] - 2026-06-28
 
 This release lands Anatomia's behavioral-attestation milestone and hardens the
@@ -423,7 +441,8 @@ First stable release.
 
 Previous development history is preserved in git log.
 
-[Unreleased]: https://github.com/anatomia-dev/anatomia/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/anatomia-dev/anatomia/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/anatomia-dev/anatomia/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/anatomia-dev/anatomia/compare/v1.2.2...v1.3.0
 [1.2.1]: https://github.com/anatomia-dev/anatomia/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/anatomia-dev/anatomia/compare/v1.1.5...v1.2.0
