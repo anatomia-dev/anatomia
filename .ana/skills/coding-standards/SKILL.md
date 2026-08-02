@@ -6,11 +6,11 @@ description: "Invoke when implementing features, writing code, or reviewing code
 # Coding Standards
 
 ## Detected
-- Language: TypeScript (281 source files)
-- Functions: camelCase (88%, 1015 sampled)
+- Language: TypeScript (292 source files)
+- Functions: camelCase (88%, 1049 sampled)
 - Classes: PascalCase (55%)
-- Files: PascalCase (58%, 286 sampled)
-- Imports: relative (71%)
+- Files: PascalCase (56%, 297 sampled)
+- Imports: relative (72%)
 - Indentation: spaces, 2 wide
 - Error handling: exceptions (generic)
 - UI: Tailwind CSS

@@ -1,5 +1,5 @@
 {
-  "anaVersion": "1.2.2",
+  "anaVersion": "1.4.0",
   "name": "anatomia-workspace",
   "language": "TypeScript",
   "framework": null,
@@ -51,6 +51,6 @@
   "mergeStrategy": "merge",
   "testEvidenceGate": "on",
   "processCapture": "on",
-  "lastScanAt": "2026-06-29T02:57:39.948Z",
+  "lastScanAt": "2026-08-02T20:47:26.445Z",
   "custom": {}
 }

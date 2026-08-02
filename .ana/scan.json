@@ -3,7 +3,7 @@
   "applicationShape": "cli",
   "overview": {
     "project": "anatomia-workspace",
-    "scannedAt": "2026-06-29T02:57:39.948Z",
+    "scannedAt": "2026-08-02T20:47:26.445Z",
     "depth": "deep"
   },
   "stack": {
@@ -43,10 +43,10 @@
     "vitest": "^4.1.5"
   },
   "files": {
-    "source": 281,
-    "test": 194,
+    "source": 292,
+    "test": 199,
     "config": 20,
-    "total": 495
+    "total": 511
   },
   "structure": [
     {
@@ -83,22 +83,21 @@
     "packageManager": "pnpm"
   },
   "git": {
-    "head": "d16bfeb2",
+    "head": "e4295569",
     "branch": "main",
-    "commitCount": 4081,
-    "lastCommitAt": "2026-06-18T18:33:11-06:00",
-    "uncommittedChanges": true,
+    "commitCount": 4136,
+    "lastCommitAt": "2026-07-31T00:30:20-06:00",
+    "uncommittedChanges": false,
     "contributorCount": 4,
     "defaultBranch": "main",
     "branches": [
       "feature/cli-telemetry",
-      "feature/devday-scan",
       "feature/hero-wordmark",
       "main"
     ],
     "commitFormat": {
       "conventional": false,
-      "confidence": 0,
+      "confidence": 0.08,
       "sampleSize": 50
     },
     "branchPatterns": {
@@ -125,55 +124,51 @@
       "pattern": "Ana <build@anatomia.dev>"
     },
     "recentActivity": {
-      "windowDays": 14,
+      "windowDays": 30,
       "highChurnFiles": [
         {
+          "path": "packages/cli/src/shared/proof-core.ts",
+          "commits": 1
+        },
+        {
+          "path": "packages/cli/src/shared/req-schema.ts",
+          "commits": 1
+        },
+        {
+          "path": "packages/cli/tsup.config.ts",
+          "commits": 1
+        },
+        {
+          "path": "packages/cli/src/utils/proof-health-fs.ts",
+          "commits": 1
+        },
+        {
+          "path": "packages/cli/src/utils/proof-health.ts",
+          "commits": 1
+        },
+        {
           "path": "packages/cli/src/utils/proofSummary.ts",
-          "commits": 5
-        },
-        {
-          "path": "packages/cli/src/commands/proof.ts",
-          "commits": 4
-        },
-        {
-          "path": "packages/cli/src/types/proof.ts",
-          "commits": 4
-        },
-        {
-          "path": "packages/cli/src/engine/analyzers/proof-history/index.ts",
-          "commits": 3
-        },
-        {
-          "path": "packages/cli/src/commands/init/assets.ts",
-          "commits": 3
-        },
-        {
-          "path": "packages/cli/src/commands/init/configWarnings.ts",
-          "commits": 3
-        },
-        {
-          "path": "packages/cli/src/manifest.ts",
-          "commits": 3
-        },
-        {
-          "path": "packages/cli/src/utils/compliance.ts",
-          "commits": 3
+          "commits": 1
         },
         {
           "path": "packages/cli/src/commands/artifact-validators.ts",
-          "commits": 3
+          "commits": 1
         },
         {
-          "path": "packages/cli/src/commands/run.ts",
-          "commits": 2
+          "path": "packages/cli/src/commands/req-state.ts",
+          "commits": 1
+        },
+        {
+          "path": "packages/cli/src/utils/req-validate.ts",
+          "commits": 1
         }
       ],
       "activeContributors": 2,
       "weeklyCommits": [
+        1,
         0,
-        124,
-        174,
-        322
+        0,
+        0
       ]
     }
   },
@@ -200,7 +195,7 @@
           "lint:fix",
           "prepublishOnly"
         ],
-        "sourceFiles": 331
+        "sourceFiles": 341
       },
       {
         "name": "anatomia-website",
@@ -224,7 +219,7 @@
           "smoke",
           "postinstall"
         ],
-        "sourceFiles": 147
+        "sourceFiles": 153
       }
     ],
     "primaryPackage": {
@@ -242,7 +237,7 @@
       "testing": [
         "Vitest"
       ],
-      "sourceFiles": 331
+      "sourceFiles": 341
     },
     {
       "name": "website",
@@ -253,7 +248,7 @@
       "testing": [
         "Vitest"
       ],
-      "sourceFiles": 147
+      "sourceFiles": 153
     }
   ],
   "externalServices": [
@@ -341,7 +336,7 @@
         "vitest imports found"
       ]
     },
-    "sampledFiles": 286,
+    "sampledFiles": 297,
     "detectionTime": 1,
     "threshold": 0.7
   },
@@ -349,24 +344,24 @@
     "naming": {
       "files": {
         "majority": "PascalCase",
-        "confidence": 0.5774647887323944,
+        "confidence": 0.56,
         "mixed": true,
         "distribution": {
-          "camelCase": 0.17518248175182483,
-          "PascalCase": 0.5985401459854015,
-          "kebab-case": 0.22627737226277372
+          "camelCase": 0.16551724137931034,
+          "PascalCase": 0.5793103448275863,
+          "kebab-case": 0.25517241379310346
         },
-        "sampleSize": 286
+        "sampleSize": 297
       },
       "functions": {
         "majority": "camelCase",
-        "confidence": 0.88259526261586,
+        "confidence": 0.8845771144278607,
         "mixed": false,
         "distribution": {
-          "camelCase": 0.8871635610766045,
-          "PascalCase": 0.11283643892339544
+          "camelCase": 0.889,
+          "PascalCase": 0.111
         },
-        "sampleSize": 1015
+        "sampleSize": 1049
       },
       "classes": {
         "majority": "PascalCase",
@@ -379,31 +374,31 @@
       },
       "variables": {
         "majority": "camelCase",
-        "confidence": 0.896551724137931,
+        "confidence": 0.8956548347613219,
         "mixed": false,
         "distribution": {
-          "camelCase": 0.8979591836734694,
-          "PascalCase": 0.010047095761381476,
-          "SCREAMING_SNAKE_CASE": 0.09199372056514914
+          "camelCase": 0.8970272755133313,
+          "PascalCase": 0.009806926141587496,
+          "SCREAMING_SNAKE_CASE": 0.09316579834508121
         },
-        "sampleSize": 5620
+        "sampleSize": 5784
       },
       "constants": {
         "majority": "SCREAMING_SNAKE_CASE",
-        "confidence": 0.9832214765100671,
+        "confidence": 0.9838187702265372,
         "mixed": false,
         "distribution": {
           "SCREAMING_SNAKE_CASE": 1
         },
-        "sampleSize": 293
+        "sampleSize": 304
       }
     },
     "imports": {
       "style": "relative",
-      "confidence": 0.7142857142857143,
+      "confidence": 0.7150837988826816,
       "distribution": {
-        "absolute": 0.2857142857142857,
-        "relative": 0.7142857142857143
+        "absolute": 0.2849162011173184,
+        "relative": 0.7150837988826816
       },
       "aliasPattern": "@/"
     },
@@ -414,32 +409,32 @@
     },
     "codePatterns": {
       "jsExtensionImports": {
-        "count": 160,
-        "total": 160,
+        "count": 157,
+        "total": 157,
         "ratio": 1
       },
       "nodePrefix": {
-        "count": 59,
-        "total": 59,
+        "count": 56,
+        "total": 56,
         "ratio": 1
       },
       "emptyCatches": {
         "empty": 0,
-        "commented": 56,
-        "total": 157
+        "commented": 55,
+        "total": 152
       },
       "defaultExports": {
         "count": 3,
         "totalFiles": 30
       },
       "nullStyle": {
-        "nullCount": 121,
-        "optionalCount": 101,
+        "nullCount": 119,
+        "optionalCount": 98,
         "preference": "mixed"
       }
     },
-    "sampledFiles": 286,
-    "detectionTime": 511
+    "sampledFiles": 297,
+    "detectionTime": 440
   },
   "readme": {
     "description": "Anatomia is a CLI and agent harness for Claude Code and Codex. It scans your codebase — detecting your stack, conventions, and patterns — then runs every change through a five-agent pipeline that saves every artifact: scope, spec, contract, build report, and independent verification. Other harnesses are prompt libraries. This one has an engine.",
@@ -453,55 +448,55 @@
         "path": "README.md",
         "category": "project-docs",
         "sizeBytes": 7254,
-        "lastModifiedDays": 19
+        "lastModifiedDays": 54
       },
       {
         "path": "CONTRIBUTING.md",
         "category": "guides",
         "sizeBytes": 418,
-        "lastModifiedDays": 44
+        "lastModifiedDays": 79
       },
       {
         "path": "SECURITY.md",
         "category": "guides",
         "sizeBytes": 1016,
-        "lastModifiedDays": 56
+        "lastModifiedDays": 90
       },
       {
         "path": "CODE_OF_CONDUCT.md",
         "category": "guides",
         "sizeBytes": 5477,
-        "lastModifiedDays": 56
+        "lastModifiedDays": 90
       },
       {
         "path": "CHANGELOG.md",
         "category": "changelog",
-        "sizeBytes": 32297,
-        "lastModifiedDays": 22
+        "sizeBytes": 42726,
+        "lastModifiedDays": 2
       },
       {
         "path": ".github/PULL_REQUEST_TEMPLATE.md",
         "category": "templates",
         "sizeBytes": 309,
-        "lastModifiedDays": 54
+        "lastModifiedDays": 88
       },
       {
         "path": ".github/ISSUE_TEMPLATE",
         "category": "templates",
         "sizeBytes": 0,
-        "lastModifiedDays": 56
+        "lastModifiedDays": 90
       },
       {
         "path": "packages/cli/ARCHITECTURE.md",
         "category": "guides",
         "sizeBytes": 15017,
-        "lastModifiedDays": 44
+        "lastModifiedDays": 79
       },
       {
         "path": "packages/cli/CONTRIBUTING.md",
         "category": "guides",
         "sizeBytes": 19216,
-        "lastModifiedDays": 44
+        "lastModifiedDays": 79
       }
     ],
     "docsDirectory": null,
