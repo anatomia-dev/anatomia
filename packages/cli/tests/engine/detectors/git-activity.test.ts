@@ -18,6 +18,21 @@ function git(cmd: string) {
   execSync(`git ${cmd}`, { cwd: tmpDir, stdio: 'pipe' });
 }
 
+/**
+ * Run a git command with both author AND committer dates pinned.
+ *
+ * Committer date is the one that matters: `git log --since` and `%ct` both read
+ * it, so setting only GIT_AUTHOR_DATE would leave the commit inside the window
+ * and silently defeat the paused-repo test below.
+ */
+function gitAt(cmd: string, isoDate: string) {
+  execSync(`git ${cmd}`, {
+    cwd: tmpDir,
+    stdio: 'pipe',
+    env: { ...process.env, GIT_AUTHOR_DATE: isoDate, GIT_COMMITTER_DATE: isoDate },
+  });
+}
+
 function writeFile(name: string, content: string = 'x') {
   const fullPath = path.join(tmpDir, name);
   fs.mkdirSync(path.dirname(fullPath), { recursive: true });
@@ -155,6 +170,29 @@ describe('git activity signals', () => {
       }
     });
 
+    it('a PAUSED repo reports an empty window, not a broken one', async () => {
+      // The gap that let a real failure through: every case here covered a repo
+      // with no usable history (non-git, empty, shallow). None covered a repo
+      // with plenty of history where nothing landed inside the window — which is
+      // any healthy project between releases, and which is what the dogfood test
+      // below used to assert could never happen.
+      const longAgo = '2024-01-15T12:00:00';
+      // Backdate the seed commit too, or it sits inside the window and produces churn.
+      gitAt('commit --amend --no-edit', longAgo);
+      writeFile('src/index.ts', 'old work');
+      gitAt('add . && git commit -m "old work"', longAgo);
+
+      const result = await detectGitInfo(tmpDir);
+
+      // Non-null: the repo is perfectly readable, it is simply quiet.
+      expect(result.recentActivity).not.toBeNull();
+      const activity = result.recentActivity!;
+      expect(activity.windowDays).toBe(30);
+      expect(activity.highChurnFiles).toEqual([]);
+      expect(activity.activeContributors).toBe(0);
+      expect(activity.weeklyCommits).toEqual([0, 0, 0, 0]);
+    });
+
     it('returns null for shallow clone', async () => {
       // Create a repo, then shallow clone it
       const origin = fs.mkdtempSync(path.join(os.tmpdir(), 'git-activity-origin-'));
@@ -182,30 +220,65 @@ describe('git activity signals', () => {
 describe('git activity — dogfood', () => {
   const REPO_ROOT = path.resolve(__dirname, '..', '..', '..', '..', '..');
 
-  it('produces expected output for Anatomia repo', async () => {
+  /**
+   * Runs the detector against THIS repository — real history, real merge
+   * commits, real path shapes, at real size. That is what a synthetic fixture
+   * cannot cover, and it is the only reason this test earns its place.
+   *
+   * It asserts the detector's CONTRACT, never the volume of recent work. It
+   * used to require `highChurnFiles.length > 0` and `activeContributors >= 1`,
+   * with the comment "we've been actively developing" — an assertion about the
+   * maintainer's commit cadence, not about the code. Two quiet commits between
+   * releases turned the suite red while the detector was returning exactly the
+   * right answer (the only files touched were .json, root markdown and markdown
+   * outside src/ — every one of them correctly excluded). A repo that pauses is
+   * not a repo that broke, and the first thing a visitor runs should not depend
+   * on how recently someone pushed.
+   *
+   * The behaviour that assertion was reaching for — churn is detected when
+   * churn exists — is covered deterministically by the synthetic tests above,
+   * along with its opposite in 'a PAUSED repo reports an empty window'.
+   */
+  it('produces well-formed output on a real repository', async () => {
     const result = await detectGitInfo(REPO_ROOT);
     expect(result.recentActivity).not.toBeNull();
     const activity = result.recentActivity!;
 
-    // Very active repo — should narrow to 14 days or be 30
+    // The window is one of exactly two values, whichever branch was taken.
     expect([14, 30]).toContain(activity.windowDays);
 
-    // Should have high-churn files (we've been actively developing)
-    expect(activity.highChurnFiles.length).toBeGreaterThan(0);
-    // Top files should be source files
+    // Churn list: capped, positively counted, source-shaped, sorted descending.
+    // All true of an empty list, which is the point.
+    expect(Array.isArray(activity.highChurnFiles)).toBe(true);
+    expect(activity.highChurnFiles.length).toBeLessThanOrEqual(10);
     for (const file of activity.highChurnFiles) {
+      expect(file.commits, `${file.path} should have a positive commit count`).toBeGreaterThan(0);
       const ext = file.path.substring(file.path.lastIndexOf('.'));
-      const isMd = ext === '.md';
       expect(
-        ['.ts', '.tsx', '.js', '.jsx'].includes(ext) || isMd,
+        ['.ts', '.tsx', '.js', '.jsx'].includes(ext) || ext === '.md',
         `${file.path} should be a source file`
       ).toBe(true);
     }
+    for (let i = 1; i < activity.highChurnFiles.length; i++) {
+      expect(activity.highChurnFiles[i - 1]!.commits).toBeGreaterThanOrEqual(
+        activity.highChurnFiles[i]!.commits
+      );
+    }
 
-    // At least 1 active contributor
-    expect(activity.activeContributors).toBeGreaterThanOrEqual(1);
+    expect(Number.isInteger(activity.activeContributors)).toBe(true);
+    expect(activity.activeContributors).toBeGreaterThanOrEqual(0);
 
-    // 4 weekly entries
+    // Internal consistency, which holds at any activity level: files cannot
+    // have churned inside the window with nobody having committed in it.
+    if (activity.highChurnFiles.length > 0) {
+      expect(activity.activeContributors).toBeGreaterThanOrEqual(1);
+    }
+
+    // Always four buckets, always non-negative counts.
     expect(activity.weeklyCommits).toHaveLength(4);
+    for (const week of activity.weeklyCommits) {
+      expect(Number.isInteger(week)).toBe(true);
+      expect(week).toBeGreaterThanOrEqual(0);
+    }
   });
 });
